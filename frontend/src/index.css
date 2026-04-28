@@ -1,0 +1,161 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --page-bg: #fbf6ef;
+  --card-bg: rgba(255, 252, 247, 0.94);
+  --card-border: rgba(179, 128, 78, 0.18);
+  --muted: #85766a;
+  --heading: #3e2315;
+  --text: #5f4b3f;
+  --accent: #a04d36;
+  --accent-soft: #f5e1d5;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(228, 198, 171, 0.56), transparent 34%),
+    linear-gradient(180deg, #fffdfa 0%, #f8f0e7 48%, #fbf6ef 100%);
+  color: var(--text);
+  font-family: "Manrope", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Cormorant Garamond", serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.luxury-panel {
+  border: 1px solid var(--card-border);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 253, 250, 0.98) 0%,
+    rgba(249, 242, 234, 0.96) 100%
+  );
+  box-shadow: 0 18px 42px rgba(88, 57, 33, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.gold-border {
+  position: relative;
+}
+
+.gold-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    120deg,
+    rgba(208, 149, 96, 0.4),
+    rgba(255, 255, 255, 0.15),
+    rgba(208, 149, 96, 0.26)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.nav-link {
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  height: 1px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, transparent, #b86449, transparent);
+  transition: transform 0.25s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.admin-shell {
+  background:
+    linear-gradient(180deg, rgba(255, 253, 249, 0.98), rgba(247, 239, 229, 0.98)),
+    radial-gradient(circle at top right, rgba(221, 186, 154, 0.34), transparent 28%);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+  border-bottom: 1px solid rgba(125, 92, 68, 0.12);
+  padding: 0.95rem 1rem;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.data-table th {
+  color: #8f4b34;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(184, 100, 73, 0.28);
+}
+
+.section-shell {
+  animation: rise 0.7s ease-out both;
+}
+
+.page-title {
+  color: var(--heading);
+}
+
+.page-copy {
+  color: var(--text);
+}
+
+.rose-pill {
+  border: 1px solid rgba(176, 107, 83, 0.15);
+  background: rgba(245, 225, 213, 0.72);
+  color: #8f4b34;
+}
